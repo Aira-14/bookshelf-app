@@ -51,12 +51,14 @@ book_user {
     BIGINT_UNSIGNED user_id PK_FK
     BIGINT_UNSIGNED book_id PK_FK
     TIMESTAMP created_at
+    TIMESTAMP updated_at
 }
 
 review_user {
     BIGINT_UNSIGNED user_id PK_FK
     BIGINT_UNSIGNED review_id PK_FK
     TIMESTAMP created_at
+    TIMESTAMP updated_at
 }
 
 %% リレーション関係の定義
