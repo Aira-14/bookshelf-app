@@ -14,5 +14,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+});
+
+// 仮ルート
+Route::middleware('auth')->group(function () {
+    Route::get('/books/index', fn() => '書籍一覧（準備中）')->name('books.index');
+    Route::get('/genres/index', fn() => 'ジャンル一覧（準備中）')->name('genres.index');
 });
