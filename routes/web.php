@@ -1,17 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GenreController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -19,6 +10,22 @@ Route::get('/', function () {
 
 // 仮ルート
 Route::middleware('auth')->group(function () {
-    Route::get('/books/index', fn() => '書籍一覧（準備中）')->name('books.index');
-    Route::get('/genres/index', fn() => 'ジャンル一覧（準備中）')->name('genres.index');
+    // 1. 書籍一覧
+    Route::get('/books', fn() => '書籍一覧（準備中）')->name('books.index');
+    
+    // 2. 書籍登録
+    Route::get('/books/create', fn() => '書籍登録（準備中）')->name('books.create');
+    
+    // 3. 書籍詳細
+    Route::get('/books/{book}', fn($book) => "書籍詳細：ID {$book}（準備中）")->name('books.show');
+
+    // 4. ランキング
+    Route::get('/ranking', fn() => 'ランキング（準備中）')->name('ranking.index');
+
+    // 5. お気に入り
+    Route::get('/favorites', fn() => 'お気に入り（準備中）')->name('favorites.index');
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('genres', GenreController::class);
 });
