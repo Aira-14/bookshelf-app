@@ -39,7 +39,7 @@ class GenreController extends Controller
 
         return redirect()
             ->route('genres.index')
-            ->with('success', 'ジャンルを作成しました');
+            ->with('success', 'ジャンルを作成しました。');
     }
 
     /**
@@ -72,7 +72,7 @@ class GenreController extends Controller
 
         return redirect()
             ->route('genres.index')
-            ->with('success', 'ジャンルを更新しました');
+            ->with('success', 'ジャンルを更新しました。');
     }
 
     /**
@@ -83,13 +83,13 @@ class GenreController extends Controller
         if ($genre->books()->exists()) {
         return redirect()
             ->route('genres.index')
-            ->with('error', 'このジャンルには書籍が紐づいているため削除できません');
+            ->with('error', 'このジャンルには書籍が紐づいているため削除できません。');
         }
 
         $genre->delete();
 
         return redirect()
             ->route('genres.index')
-            ->with('success', 'ジャンルを削除しました');
+            ->with('success', 'ジャンルを削除しました。');
     }
 }

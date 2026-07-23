@@ -24,7 +24,7 @@ books {
     VARCHAR_255 title
     VARCHAR_255 author
     VARCHAR_13 isbn
-    DATE published_at
+    DATE published_date
     TEXT description
     VARCHAR_2048 image_url
     BIGINT_UNSIGNED user_id FK
