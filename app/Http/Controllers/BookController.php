@@ -50,6 +50,7 @@ class BookController extends Controller
             'isbn'           => $validated['isbn'],
             'published_date' => $validated['published_date'],
             'description'    => $validated['description'],
+            'image_url'      => $validated['image_url'],
         ]);
 
         $book->genres()->attach($request->genres);
@@ -101,6 +102,7 @@ class BookController extends Controller
             'isbn'           => $validated['isbn'],
             'published_date' => $validated['published_date'],
             'description'    => $validated['description'],
+            'image_url'      => $validated['image_url'],
         ]);
 
         $book->genres()->sync($request->genres);
