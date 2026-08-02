@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\FavoriteController;
 
 
 Route::get('/', function () {
@@ -33,11 +34,9 @@ Route::middleware('auth')->group(function () {
     // ランキング（仮）
     Route::get('ranking', fn() => 'ランキング（準備中）')->name('ranking.index');
 
-    // お気に入り（仮）
-    Route::get('favorites', fn() => 'お気に入り（準備中）')->name('favorites.index');
-
-    Route::post('books/{book}/favorite', fn() => 'お気に入り（準備中）')->name('favorites.toggle');
-    // Route::post('books/{book}/favorite', [App\Http\Controllers\FavoriteController::class, 'toggle'])->name('favorites.toggle');
+    // お気に入り
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/favorites/{book}/toggle', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 
     // ジャンルのCRUDルート
     Route::resource('genres', GenreController::class);
