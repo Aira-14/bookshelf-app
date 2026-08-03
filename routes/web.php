@@ -5,14 +5,15 @@ use App\Http\Controllers\GenreController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\RankingController;
 
-
-Route::get('/', function () {
-    return redirect()->route('login');
-});
 
 // 書籍一覧（ゲスト可）
-Route::get('books/index', [BookController::class, 'index'])->name('books.index');
+Route::get('/', [BookController::class, 'index'])->name('books.index');
+
+// ランキング（ゲスト可）
+Route::get('ranking', [RankingController::class, 'index'])->name('ranking.index');
+
 
 // ログイン必須のルートグループ
 Route::middleware('auth')->group(function () {
@@ -20,19 +21,12 @@ Route::middleware('auth')->group(function () {
     // 書籍の登録・編集・削除
     Route::resource('books', BookController::class)->except(['index', 'show']);
 
-    // レビューの投稿
+    // レビューの投稿・編集・削除・いいね
     Route::post('books/{book}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
-    // レビュー編集画面の表示
     Route::get('reviews/{review}/edit', [ReviewController::class, 'edit'])->name('reviews.edit');
-    // レビューの編集
     Route::put('reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
-    // レビューの削除
     Route::delete('reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
-    // レビューへのいいね
     Route::post('reviews/{review}/like', [ReviewController::class, 'like'])->name('reviews.like');
-
-    // ランキング（仮）
-    Route::get('ranking', fn() => 'ランキング（準備中）')->name('ranking.index');
 
     // お気に入り
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
