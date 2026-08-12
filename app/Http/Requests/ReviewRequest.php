@@ -20,20 +20,20 @@ class ReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'rating'  => ['required', 'integer', 'between:1,5'],
+            'rating' => ['required', 'integer', 'between:1,5'],
             'comment' => ['required', 'string', 'max:1000'],
         ];
     }
 
-        /**
+    /**
      * バリデーションメッセージ
      */
     public function messages(): array
     {
         return [
-            'rating.required'  => '評価は必須です',
+            'rating.required' => '評価は必須です',
             'comment.required' => 'コメントは必須です',
-            'comment.max'      => 'コメントは1000文字以内で入力してください',
+            'comment.max' => 'コメントは1000文字以内で入力してください',
         ];
     }
 }

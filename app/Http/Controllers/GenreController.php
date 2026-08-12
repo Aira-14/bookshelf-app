@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Http\Requests\GenreRequest;
 use App\Models\Genre;
 use Illuminate\Http\RedirectResponse;
@@ -45,7 +44,7 @@ class GenreController extends Controller
     /**
      * ジャンル詳細表示
      */
-    public function show(Genre $genre): \Illuminate\View\View
+    public function show(Genre $genre): View
     {
         $books = $genre->books()
             ->with('genres')
@@ -78,12 +77,12 @@ class GenreController extends Controller
     /**
      * ジャンル削除
      */
-    public function destroy(\App\Models\Genre $genre)
+    public function destroy(Genre $genre)
     {
         if ($genre->books()->exists()) {
-        return redirect()
-            ->route('genres.index')
-            ->with('error', 'このジャンルには書籍が紐づいているため削除できません。');
+            return redirect()
+                ->route('genres.index')
+                ->with('error', 'このジャンルには書籍が紐づいているため削除できません。');
         }
 
         $genre->delete();

@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ReviewRequest;
 use App\Models\Book;
 use App\Models\Review;
-use App\Http\Requests\ReviewRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ReviewController extends Controller
 {
@@ -22,7 +22,7 @@ class ReviewController extends Controller
 
         $book->reviews()->create([
             'user_id' => $request->user()->id,
-            'rating'  => $validated['rating'],
+            'rating' => $validated['rating'],
             'comment' => $validated['comment'],
         ]);
 
@@ -53,7 +53,7 @@ class ReviewController extends Controller
         $validated = $request->validated();
 
         $review->update([
-            'rating'  => $validated['rating'],
+            'rating' => $validated['rating'],
             'comment' => $validated['comment'],
         ]);
 
