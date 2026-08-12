@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Book;
+use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class FavoriteController extends Controller
 {
@@ -17,7 +17,7 @@ class FavoriteController extends Controller
      */
     public function index(): View
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = auth()->user();
 
         $books = $user->favoriteBooks()
@@ -32,7 +32,7 @@ class FavoriteController extends Controller
      */
     public function toggle(Book $book): RedirectResponse
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = auth()->user();
 
         $user->favoriteBooks()->toggle($book->id);

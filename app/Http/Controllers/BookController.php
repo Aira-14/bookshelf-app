@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\BookRequest;
 use App\Models\Book;
 use App\Models\Genre;
-use App\Http\Requests\BookRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class BookController extends Controller
 {
@@ -24,7 +23,7 @@ class BookController extends Controller
             ->latest()
             ->paginate(10);
 
-            return view('books.index', compact('books'));
+        return view('books.index', compact('books'));
     }
 
     /**
@@ -33,7 +32,7 @@ class BookController extends Controller
     public function create(): View
     {
         $genres = Genre::all();
-        
+
         return view('books.create', compact('genres'));
     }
 
@@ -45,12 +44,12 @@ class BookController extends Controller
         $validated = $request->validated();
 
         $book = $request->user()->books()->create([
-            'title'          => $validated['title'],
-            'author'         => $validated['author'],
-            'isbn'           => $validated['isbn'],
+            'title' => $validated['title'],
+            'author' => $validated['author'],
+            'isbn' => $validated['isbn'],
             'published_date' => $validated['published_date'],
-            'description'    => $validated['description'],
-            'image_url'      => $validated['image_url'],
+            'description' => $validated['description'],
+            'image_url' => $validated['image_url'],
         ]);
 
         $book->genres()->attach($request->genres);
@@ -68,7 +67,7 @@ class BookController extends Controller
         $book->load([
             'genres',
             'reviews.user',
-            'reviews.likedByUsers'
+            'reviews.likedByUsers',
         ]);
 
         return view('books.show', compact('book'));
@@ -97,12 +96,12 @@ class BookController extends Controller
         $validated = $request->validated();
 
         $book->update([
-            'title'          => $validated['title'],
-            'author'         => $validated['author'],
-            'isbn'           => $validated['isbn'],
+            'title' => $validated['title'],
+            'author' => $validated['author'],
+            'isbn' => $validated['isbn'],
             'published_date' => $validated['published_date'],
-            'description'    => $validated['description'],
-            'image_url'      => $validated['image_url'],
+            'description' => $validated['description'],
+            'image_url' => $validated['image_url'],
         ]);
 
         $book->genres()->sync($request->genres);
