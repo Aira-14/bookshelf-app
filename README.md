@@ -1,4 +1,140 @@
-##ER図
+# 書籍レビューアプリ
+
+書籍の登録、ジャンル管理、レビュー投稿、お気に入り機能、レビューへの「いいね」機能を備えた本好きの交流を目的としたWebアプリケーションです。
+
+---
+
+## 使用技術
+
+### バックエンド / サーバーサイド
+- **PHP**: 8.2
+- **Framework**: Laravel 10.x
+- **Authentication**: Laravel Fortify
+
+### フロントエンド
+- **HTML5 / Blade**
+- **CSS Framework**: Tailwind CSS v3.4
+- **JavaScript Framework**: Alpine.js
+
+### データベース / ミドルウェア
+- **Database**: MySQL 8.0
+- **DB Management**: phpMyAdmin
+
+### 開発環境
+- **Container**: Docker / Docker Compose
+- **Environment Management**: Laravel Sail
+
+---
+
+## 環境構築手順
+
+Gitリポジトリからクローンし、Docker（Laravel Sail）を用いてローカル環境を構築する手順です。
+
+### 0. 前提条件
+- Docker Desktop がインストールされ、起動していること
+- (Windows の場合) WSL2 環境で操作すること
+
+---
+
+### 1. リポジトリのクローン
+- 本リポジトリをクローンし、プロジェクトディレクトリに移動します。
+
+```bash
+git clone https://github.com/Aira-14/bookshelf-app.git bookshelf-app
+cd bookshelf-app
+
+---
+
+### 2. .env ファイル作成と設定
+- 環境変数ファイルをテンプレートからコピーします。
+
+```bash
+cp .env.example .env
+
+---
+
+### 3. Composer パッケージのインストール
+- Docker コンテナ（Laravel Sail）を起動するために、一過性の Docker コンテナを使って依存関係（vendor）をインストールします。
+
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
+    laravelsail/php82-composer:latest \
+    composer install
+
+---
+
+### 4. Laravel Sail の別名設定 (エイリアス登録) ※任意
+- ターミナルで sail コマンドを短縮利用するための設定です。
+```bash
+# zsh の場合
+echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.zshrc
+source ~/.zshrc
+
+# bash の場合
+echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.bashrc
+source ~/.bashrc
+
+---
+
+### 5. コンテナの起動
+- Docker コンテナをバックグラウンドで起動します。
+```bash
+sail up -d
+
+---
+
+### 6. アプリケーションキーの生成
+- .env の APP_KEY を生成します。
+```bash
+sail artisan key:generate
+
+---
+
+### 7. フロントエンド依存パッケージのインストールとビルド
+- npm パッケージ（Tailwind CSS, Alpine.js 等）のインストールとアセットのビルドを行います。
+```bash
+sail npm install
+sail npm run build
+- (開発時にリアルタイムでビルドする場合は sail npm run dev を実行してください)
+
+### 8. マイグレーションと初期データ（Seeder）の投入
+- データベース構造を構築し、テストデータを一括投入します
+```bash
+sail artisan migrate:fresh --seed
+
+---
+
+## 動作確認とアクセス URL
+- **Web アプリケーション**: http://localhost
+- **phpMyAdmin (DB管理)**: http://localhost:8080
+
+---
+
+## テストの実行 (Unit / Feature Tests)
+- すべてのモデルテスト・機能テストを実行するには、以下のコマンドを叩きます。
+```bash
+sail artisan test
+
+- Unit テストのみを実行する場合:
+```bash
+sail artisan test --testsuite=Unit
+
+---
+
+## APIエンドポイント一覧
+- GET /api/v1/books
+- GET /api/v1/books/{book}
+- POST /api/v1/books
+- PUT /api/v1/books/{book}
+- DELETE /api/v1/books/{book}
+
+---
+
+## ER図
 ```mermaid
 erDiagram
 users {
@@ -76,3 +212,8 @@ books ||--o{ favorites : "favorited_by"
 users ||--o{ review_likes : "likes"
 reviews ||--o{ review_likes : "liked_by"
 ```
+
+---
+
+## 作成者
+千葉　愛羅
