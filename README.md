@@ -37,24 +37,37 @@ Gitリポジトリからクローンし、Docker（Laravel Sail）を用いて�
 ---
 
 ### 1. リポジトリのクローン
-- 本リポジトリをクローンし、プロジェクトディレクトリに移動します。
+本リポジトリをクローンし、プロジェクトディレクトリに移動します。
 
 ```bash
 git clone https://github.com/Aira-14/bookshelf-app.git bookshelf-app
 cd bookshelf-app
+```
 
 ---
 
 ### 2. .env ファイル作成と設定
-- 環境変数ファイルをテンプレートからコピーします。
+環境変数ファイルをテンプレートからコピーします。
 
 ```bash
 cp .env.example .env
+```
 
 ---
 
-### 3. Composer パッケージのインストール
-- Docker コンテナ（Laravel Sail）を起動するために、一過性の Docker コンテナを使って依存関係（vendor）をインストールします。
+### 3.env ファイルの確認
+.env ファイルを開き、以下の設定になっているか確認・修正してください。
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=sail
+DB_PASSWORD=password
+
+---
+
+### 4. Composer パッケージのインストール
+Docker コンテナ（Laravel Sail）を起動するために、一過性の Docker コンテナを使って依存関係（vendor）をインストールします。
 
 ```bash
 docker run --rm \
@@ -64,47 +77,55 @@ docker run --rm \
     -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
     laravelsail/php82-composer:latest \
     composer install
+```
 
 ---
 
-### 4. Laravel Sail の別名設定 (エイリアス登録) ※任意
-- ターミナルで sail コマンドを短縮利用するための設定です。
+### 5. Laravel Sail の別名設定 (エイリアス登録) ※任意
+ターミナルで sail コマンドを短縮利用するための設定です。
 ```bash
 # zsh の場合
 echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.zshrc
 source ~/.zshrc
+```
 
+```bash
 # bash の場合
 echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.bashrc
 source ~/.bashrc
+```
 
 ---
 
-### 5. コンテナの起動
-- Docker コンテナをバックグラウンドで起動します。
+### 6. コンテナの起動
+Docker コンテナをバックグラウンドで起動します。
 ```bash
 sail up -d
+```
 
 ---
 
-### 6. アプリケーションキーの生成
-- .env の APP_KEY を生成します。
+### 7. アプリケーションキーの生成
+.env の APP_KEY を生成します。
 ```bash
 sail artisan key:generate
+```
 
 ---
 
-### 7. フロントエンド依存パッケージのインストールとビルド
-- npm パッケージ（Tailwind CSS, Alpine.js 等）のインストールとアセットのビルドを行います。
+### 8. フロントエンド依存パッケージのインストールとビルド
+npm パッケージ（Tailwind CSS, Alpine.js 等）のインストールとアセットのビルドを行います。
 ```bash
 sail npm install
 sail npm run build
-- (開発時にリアルタイムでビルドする場合は sail npm run dev を実行してください)
+```
+(開発時にリアルタイムでビルドする場合は sail npm run dev を実行してください)
 
-### 8. マイグレーションと初期データ（Seeder）の投入
-- データベース構造を構築し、テストデータを一括投入します
+### 9. マイグレーションと初期データ（Seeder）の投入
+データベース構造を構築し、テストデータを一括投入します
 ```bash
 sail artisan migrate:fresh --seed
+```
 
 ---
 
@@ -115,13 +136,15 @@ sail artisan migrate:fresh --seed
 ---
 
 ## テストの実行 (Unit / Feature Tests)
-- すべてのモデルテスト・機能テストを実行するには、以下のコマンドを叩きます。
+すべてのモデルテスト・機能テストを実行するには、以下のコマンドを叩きます。
 ```bash
 sail artisan test
+```
 
-- Unit テストのみを実行する場合:
+Unit テストのみを実行する場合:
 ```bash
 sail artisan test --testsuite=Unit
+```
 
 ---
 
