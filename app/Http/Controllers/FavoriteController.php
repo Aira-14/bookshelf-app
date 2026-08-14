@@ -21,7 +21,7 @@ class FavoriteController extends Controller
         $user = auth()->user();
 
         $books = $user->favoriteBooks()
-            ->latest('book_user.created_at')
+            ->latest('favorites.created_at')
             ->paginate(10);
 
         return view('favorites.index', compact('books'));

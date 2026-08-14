@@ -50,7 +50,7 @@ class FavoriteControllerTest extends TestCase
 
         $response1->assertRedirect(route('books.show', $book));
 
-        $this->assertDatabaseHas('book_user', [
+        $this->assertDatabaseHas('favorites', [
             'user_id' => $this->user->id,
             'book_id' => $book->id,
         ]);
@@ -61,7 +61,7 @@ class FavoriteControllerTest extends TestCase
 
         $response2->assertRedirect(route('books.show', $book));
 
-        $this->assertDatabaseMissing('book_user', [
+        $this->assertDatabaseMissing('favorites', [
             'user_id' => $this->user->id,
             'book_id' => $book->id,
         ]);
