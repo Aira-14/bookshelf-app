@@ -206,7 +206,7 @@ class ReviewControllerTest extends TestCase
         $response1 = $this->post(route('reviews.like', $review));
         $response1->assertRedirect(route('books.show', $review->book_id));
 
-        $this->assertDatabaseHas('review_user', [
+        $this->assertDatabaseHas('review_likes', [
             'user_id' => $this->user->id,
             'review_id' => $review->id,
         ]);
@@ -215,7 +215,7 @@ class ReviewControllerTest extends TestCase
         $response2 = $this->post(route('reviews.like', $review));
         $response2->assertRedirect(route('books.show', $review->book_id));
 
-        $this->assertDatabaseMissing('review_user', [
+        $this->assertDatabaseMissing('review_likes', [
             'user_id' => $this->user->id,
             'review_id' => $review->id,
         ]);

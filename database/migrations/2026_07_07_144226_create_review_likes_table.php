@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('review_user', function (Blueprint $table) {
+        Schema::create('review_likes', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('review_id')->constrained()->cascadeOnDelete();
             $table->primary(['user_id', 'review_id']);
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('review_user');
+        Schema::dropIfExists('review_likes');
     }
 };

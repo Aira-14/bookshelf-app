@@ -47,14 +47,14 @@ book_genre {
     BIGINT_UNSIGNED genre_id PK_FK
 }
 
-book_user {
+favorites {
     BIGINT_UNSIGNED user_id PK_FK
     BIGINT_UNSIGNED book_id PK_FK
     TIMESTAMP created_at
     TIMESTAMP updated_at
 }
 
-review_user {
+review_likes {
     BIGINT_UNSIGNED user_id PK_FK
     BIGINT_UNSIGNED review_id PK_FK
     TIMESTAMP created_at
@@ -70,9 +70,9 @@ books ||--o{ reviews : "has"
 books ||--o{ book_genre : "has"
 genres ||--o{ book_genre : "belongs_to"
 
-users ||--o{ book_user : "favorites"
-books ||--o{ book_user : "favorited_by"
+users ||--o{ favorites : "favorites"
+books ||--o{ favorites : "favorited_by"
 
-users ||--o{ review_user : "likes"
-reviews ||--o{ review_user : "liked_by"
+users ||--o{ review_likes : "likes"
+reviews ||--o{ review_likes : "liked_by"
 ```
